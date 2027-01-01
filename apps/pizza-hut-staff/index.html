@@ -318,14 +318,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div>
               <label for="prod-img" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Photographie</label>
               <select id="prod-img" class="w-full rounded-md border-light-outline-variant text-body-md">
-                <option value="../../images/pizza_supreme.jpg">Pizza Suprême</option>
-                <option value="../../images/pizza_pepperoni.jpg">Pizza Pepperoni</option>
-                <option value="../../images/pizza_margherita.jpg">Pizza Margherita</option>
-                <option value="../../images/burger_hut.jpg">Burger Gourmet</option>
-                <option value="../../images/chicken_wings.jpg">Ailes de poulet</option>
-                <option value="../../images/garlic_bread.jpg">Garlic Bread</option>
-                <option value="../../images/cold_drink.jpg">Boisson fraîche</option>
-                <option value="../../images/chocolate_lava.jpg">Dessert chocolat</option>
+                <option value="images/pizza_supreme.jpg">Pizza Suprême</option>
+                <option value="images/pizza_pepperoni.jpg">Pizza Pepperoni</option>
+                <option value="images/pizza_margherita.jpg">Pizza Margherita</option>
+                <option value="images/burger_hut.jpg">Burger Gourmet</option>
+                <option value="images/chicken_wings.jpg">Ailes de poulet</option>
+                <option value="images/garlic_bread.jpg">Garlic Bread</option>
+                <option value="images/cold_drink.jpg">Boisson fraîche</option>
+                <option value="images/chocolate_lava.jpg">Dessert chocolat</option>
               </select>
             </div>
             <div class="sm:col-span-2 lg:col-span-3">
@@ -372,14 +372,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const ORDERS_KEY = 'ph_haramous_orders_v1';
 
     const DEFAULT_PRODUCTS = [
-      { id: 'p1', name: 'Pizza Suprême', category: 'Pizzas', price: 3500, available: true, bestseller: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrBi-rCAC-FrOH14AVRivbqidHOVsUfO1kDyeFSXOhA6TA8momFAiHvELh8FIXHdjIAXBagg4TpN1ewcR7vfh4X1qhx3i_NkF8myAsqj24oOhDh3nx4zXXXivxki9UX_hoq-i9HerHuM-mKkPN_GqGsErNdedzmu1KdaAhFEZoNgn1Nt-cDUOgjwyNIrIqyLs1pYcodjQ32LKyHcfX9dWnhSt5ZPriusTmSLcmBvZyg3CWQMDGFhsQ', description: 'Bœuf épicé, pepperoni, poivrons verts, oignons rouges, champignons et mozzarella fondante.' },
-      { id: 'p2', name: 'Pepperoni Lovers', category: 'Pizzas', price: 3200, available: true, bestseller: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrBfutpgOsOSVg72UL7CFMtheE-v8RTfQziHmxpsEhnkfF6exrVT0420W9rAfLOhZr5NKHMohsRj7aksyLHXA-UqcibzqMC8nkAJg_L5kIzKQqC_bP14Ww4ev2GYeQo5AAcscc8SlIc-Y6-0pwUZXn7mNENsk967-mpgN_y-8alDVcoPIJVgBNQfYWdiB-W_YIj5sA9AENRd5Ptg8tB5XygVd5dLJAyZc8ne4GAMEWp3ivevrBt0hnrgwA', description: 'Double portion de pepperoni croustillant sur notre pâte Pan dorée et sauce tomate signature.' },
-      { id: 'p3', name: 'Margherita Classique', category: 'Pizzas', price: 2600, available: true, bestseller: false, image: 'https://lh3.googleusercontent.com/aida/ALJJyrDq6aXxVxo3tdyoR6DdWaaGpj9TIXqDQmuOEl93v1KiHSU9AdxSNe9Ir-i8fO_yXnY1L45ANf_ZLFZVPYP4j8btnFJp3T3DSeii1q-ED1WM38BXbfaRv4hGlwkN8FIXvhLSMSqUiIGG7BCpWT2ixgAe5Veth_-RsiGdpWARuiTYLpt8zkOlgS3oJgKDA68IP0JvNC1YkDpZpLkAcohg3KxRutzZZARRGKAiSZQZ2CkkaqT7D5v1IukI9FI', description: 'Sauce tomate cuisinée aux herbes, mozzarella 100% pure et feuilles de basilic frais.' },
-      { id: 'p4', name: 'Hut Double Burger', category: 'Burgers', price: 2400, available: true, bestseller: false, image: 'https://lh3.googleusercontent.com/aida/ALJJyrCxwg8PBQhcRyJQDMLUaaJ_0fH_OzuJOGxtGVL4E7kv7n-KAl78omBgebhVB94TxNUPZfF98FxHMOWJhac4md_Rz2f1kpdMBDA2_OZJ7gT3K5yHdw3sidUuWO82rbwpjGV2YdnCn8sp65IEG7yLHtVZbZ2OgXgYSGzhSXewjPEsfuPGVsQ2IDFUyI-qNMGl9pD-rUqxRgCO29Tm_vhRJf3CUBoStRptS7EDq0EdLVmVlDquEg', description: 'Double steak haché grillé, cheddar fondant, laitue croquante, tomates et sauce maison.' },
-      { id: 'p5', name: 'Crispy Hot Wings (8 pcs)', category: 'Poulet', price: 2200, available: true, bestseller: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrCD-VqOjiNoMKeW0E068rwD1PICrhE3BWZpAa3ty0hI4zMFQ7F5cj2JsJqB77UNhbTzo-uzLqXXSlhVMH8I98wI9zmZGPontBvfrgX010SMBNLhNtvyi6UVbj3-HJLH4pXWcOrz3KLP33FppkNxURyW0vIHkK00dMUT4qhmMbXaJarz6AtyEMVrybMxK3GXU5HghC6iEngVoZDpzeSwZlfrCv-mmUhHCIC6FRSrgcHntVK6f-8AeQ', description: 'Ailes de poulet marinées et panées, servies chaudes avec sauce barbecue ou piquante.' },
-      { id: 'p6', name: 'Garlic Bread Suprême', category: 'Accompagnements', price: 1100, available: true, bestseller: false, image: 'https://lh3.googleusercontent.com/aida/ALJJyrAZIFfgKu7gUOX9cBwGUrOt_kxXsA3C0LCW_I3Qg1RNGcqfKI00oJnGyOvtOJVeiVVFBqxU0o2WtUFe67rnhzKoxdnr0pRysIOurDSCd8skOFbL2sOS7896ff446QrFuen_pAQeMelsJGiKytvWbFHtRxQ5mBSgVpVXAHQ-H0-Xf9W6OpNQEVS5yQy8WI7zCmzq0o5bNsBo7ohAiKTzLpve9UXr9ASIpxDNOgxyncb2f3jCQGhj', description: 'Bâtonnets de pain à l\'ail dorés au four, gratinés à la mozzarella et fines herbes.' },
-      { id: 'p7', name: 'Boisson Fraîche 33cl', category: 'Boissons', price: 500, available: true, bestseller: false, image: 'https://lh3.googleusercontent.com/aida/ALJJyrC_HKXaF5rCTG91CToCYP_rlKXKEuWGuJHTdaTNKjzGJF3xFTcUg4F8MpyvSodIbt_PgMFZ9P7ZcmZPzTCHLFiIeBeSEqV8S2g_edYw7R4If-w5A33ZOVbkreBXNKAp1qGq0XftEE8vo4PuMkfJxTNJmuwKlDG2TMBonG9Qo8pe7P_FdIVV9WvK7L9dzi950dHxAjr-FA86PrjsOZVjI2q3cQ3gCv3Ub8vNVCvdMaOTnnqL', description: 'Cola, citron ou orange servie très fraîche avec glaçons.' },
-      { id: 'p8', name: 'Moelleux au Chocolat', category: 'Desserts', price: 1400, available: true, bestseller: false, image: 'https://lh3.googleusercontent.com/aida/ALJJyrB446fez1kJGSwetxoonz8-Tx8HCX1AOO68zDPKtCZcWCwhn4mOV00f0x-75c2VY6FrlbGAKepgHvxVV42LW0RaVFp34iR6YhDe7AYcUdFmvT5ztGhjMaC1TFdkd2NL7XjStsZTN56WvbQo9ufJsVR-D0T-fFgkX2zd-z5FtFkc2uKGGQmGoR0MKUZS6a3xyeO0ARFoIdsBDm6RCjMvDFZz7RKXMTUfE4W4KzZ6jW1vwOSAZiLAk11Z', description: 'Gâteau tiède au cœur fondant de chocolat noir, saupoudré de sucre glace.' }
+      { id: 'p1', name: 'Pizza Suprême', category: 'Pizzas', price: 3500, available: true, bestseller: true, image: 'images/pizza_supreme.jpg', description: 'Bœuf épicé, pepperoni, poivrons verts, oignons rouges, champignons et mozzarella fondante.' },
+      { id: 'p2', name: 'Pepperoni Lovers', category: 'Pizzas', price: 3200, available: true, bestseller: true, image: 'images/pizza_pepperoni.jpg', description: 'Double portion de pepperoni croustillant sur notre pâte Pan dorée et sauce tomate signature.' },
+      { id: 'p3', name: 'Margherita Classique', category: 'Pizzas', price: 2600, available: true, bestseller: false, image: 'images/pizza_margherita.jpg', description: 'Sauce tomate cuisinée aux herbes, mozzarella 100% pure et feuilles de basilic frais.' },
+      { id: 'p4', name: 'Hut Double Burger', category: 'Burgers', price: 2400, available: true, bestseller: false, image: 'images/burger_hut.jpg', description: 'Double steak haché grillé, cheddar fondant, laitue croquante, tomates et sauce maison.' },
+      { id: 'p5', name: 'Crispy Hot Wings (8 pcs)', category: 'Poulet', price: 2200, available: true, bestseller: true, image: 'images/chicken_wings.jpg', description: 'Ailes de poulet marinées et panées, servies chaudes avec sauce barbecue ou piquante.' },
+      { id: 'p6', name: 'Garlic Bread Suprême', category: 'Accompagnements', price: 1100, available: true, bestseller: false, image: 'images/garlic_bread.jpg', description: 'Bâtonnets de pain à l\'ail dorés au four, gratinés à la mozzarella et fines herbes.' },
+      { id: 'p7', name: 'Boisson Fraîche 33cl', category: 'Boissons', price: 500, available: true, bestseller: false, image: 'images/cold_drink.jpg', description: 'Cola, citron ou orange servie très fraîche avec glaçons.' },
+      { id: 'p8', name: 'Moelleux au Chocolat', category: 'Desserts', price: 1400, available: true, bestseller: false, image: 'images/chocolate_lava.jpg', description: 'Gâteau tiède au cœur fondant de chocolat noir, saupoudré de sucre glace.' }
     ];
 
     const DEFAULT_ORDERS = [
