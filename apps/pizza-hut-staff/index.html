@@ -1,0 +1,700 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tableau de Bord Staff — Pizza Hut Haramous</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-red': '#C8102E',
+        'brand-black': '#111111',
+        'brand-white': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#9E001F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C8102E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#111111',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFE9E8',
+        'light-on-secondary-container': '#281717',
+        'light-tertiary': '#005468',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B6EBFF',
+        'light-on-tertiary-container': '#001F28',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#1A1111',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#F2D3D1',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EF',
+        'light-surface-container': '#FFE9E8',
+        'light-surface-container-high': '#FFE1E0',
+        'light-surface-container-highest': '#FBDBDA',
+        'light-on-surface': '#1A1111',
+        'light-surface-variant': '#FFDAD8',
+        'light-on-surface-variant': '#5C403F',
+        'light-outline': '#906F6E',
+        'light-outline-variant': '#E5BDBB',
+        'light-inverse-surface': '#111111',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#FFB3B1',
+        'dark-primary': '#FFB3B1',
+        'dark-on-primary': '#680011',
+        'dark-primary-container': '#C8102E',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#E5BDBB',
+        'dark-on-secondary': '#281717',
+        'dark-secondary-container': '#3F2C2B',
+        'dark-on-secondary-container': '#FBDBDA',
+        'dark-tertiary': '#82D1ED',
+        'dark-on-tertiary': '#003543',
+        'dark-tertiary-container': '#004E60',
+        'dark-on-tertiary-container': '#B6EBFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#140B0B',
+        'dark-on-background': '#FBDBDA',
+        'dark-surface': '#140B0B',
+        'dark-surface-dim': '#140B0B',
+        'dark-surface-bright': '#382525',
+        'dark-surface-container-lowest': '#0E0707',
+        'dark-surface-container-low': '#1F1212',
+        'dark-surface-container': '#281717',
+        'dark-surface-container-high': '#332020',
+        'dark-surface-container-highest': '#3F2C2B',
+        'dark-on-surface': '#FBDBDA',
+        'dark-surface-variant': '#5C403F',
+        'dark-on-surface-variant': '#E5BDBB',
+        'dark-outline': '#AC8887',
+        'dark-outline-variant': '#5C403F',
+        'dark-inverse-surface': '#FFF8F7',
+        'dark-inverse-on-surface': '#1A1111',
+        'dark-inverse-primary': '#C8102E',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cantata One"', 'sans-serif'],
+        'headline': ['"Cantata One"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cantata+One&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Staff Login Gate -->
+  <div id="login-gate" class="min-h-screen flex items-center justify-center p-gutter-md bg-brand-black">
+    <div class="w-full max-w-md rounded-xl bg-light-surface-container-lowest p-gutter-xl shadow-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-center gap-gutter-sm">
+        <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" fill="#C8102E"></circle>
+          <path d="M8 23L20 11L32 23H28L20 15.5L12 23H8Z" fill="#FFFFFF"></path>
+          <rect x="11" y="25" width="18" height="3" rx="1.5" fill="#FFFFFF"></rect>
+        </svg>
+        <div>
+          <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Espace Staff Haramous</h1>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant text-balance">Connexion sécurisée · Démo privée</p>
+        </div>
+      </div>
+
+      <form id="staff-login-form" class="flex flex-col gap-gutter-md">
+        <div>
+          <label for="staff-user" data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface mb-1">Identifiant personnel</label>
+          <input id="staff-user" type="text" value="manager.haramous" required class="w-full rounded-md border-light-outline-variant text-body-md focus:border-light-primary focus:ring-light-primary">
+        </div>
+        <div>
+          <label for="staff-pass" data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface mb-1">Mot de passe</label>
+          <input id="staff-pass" type="password" value="Haramous2027" required class="w-full rounded-md border-light-outline-variant text-body-md focus:border-light-primary focus:ring-light-primary">
+        </div>
+        <button type="submit" class="w-full py-3 rounded-full bg-brand-red text-brand-white font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change">
+          Accéder au tableau de bord
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Shell -->
+  <div id="admin-app" hidden class="min-h-screen flex flex-col">
+    <!-- Top Header -->
+    <header class="bg-brand-black text-brand-white border-b border-light-on-surface-variant sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="19" fill="#C8102E"></circle>
+            <path d="M8 23L20 11L32 23H28L20 15.5L12 23H8Z" fill="#FFFFFF"></path>
+            <rect x="11" y="25" width="18" height="3" rx="1.5" fill="#FFFFFF"></rect>
+          </svg>
+          <div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-brand-white">Pizza Hut Haramous · Admin</span>
+            <span class="hidden sm:inline-block ml-2 px-2 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm">Synchronisé</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="simulateNewOrder()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-brand-red text-brand-white font-label text-label-sm hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications_active</span>
+            <span>Simuler commande</span>
+          </button>
+          <button type="button" id="logout-btn" class="inline-flex items-center gap-1 px-gutter-md py-2 rounded-full bg-light-on-surface-variant text-brand-white font-label text-label-sm hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+            <span class="hidden sm:inline">Déconnexion</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+      <!-- Visual Notification Banner for New Orders -->
+      <div id="new-order-alert" hidden role="alert" class="rounded-lg bg-light-secondary-container border border-brand-red p-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-brand-red text-headline-md" aria-hidden="true">notifications_active</span>
+          <div>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Nouvelle commande reçue !</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Vérifiez les commandes en attente ci-dessous pour accepter et lancer la préparation.</p>
+          </div>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;new-order-alert&#39;).hidden = true" class="font-label text-label-sm text-light-primary hover:underline">Masquer</button>
+      </div>
+
+      <!-- KPI Summary Row -->
+      <section aria-label="Indicateurs du jour" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Nouvelles commandes</p>
+          <p id="kpi-new" class="font-mono text-headline-lg text-brand-red tabular-nums mt-1">0</p>
+        </article>
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">En préparation / Prêtes</p>
+          <p id="kpi-active" class="font-mono text-headline-lg text-warning tabular-nums mt-1">0</p>
+        </article>
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Plats disponibles</p>
+          <p id="kpi-stock" class="font-mono text-headline-lg text-success tabular-nums mt-1">0</p>
+        </article>
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Chiffre du jour (Démo)</p>
+          <p id="kpi-revenue" class="font-mono text-headline-md text-light-on-surface tabular-nums mt-2">0 DJF</p>
+        </article>
+      </section>
+
+      <!-- Main Admin Tabs -->
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="flex flex-col gap-gutter-lg">
+        <div role="tablist" aria-label="Sections administrateur" class="flex flex-wrap items-center gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+          <button role="tab" id="tab-orders" aria-selected="true" aria-controls="panel-orders" onclick="switchAdminTab(&#39;orders&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-md bg-brand-black text-brand-white font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+            <span>Gestion des Commandes</span>
+            <span id="badge-pending-count" class="ml-1 px-2 py-0.5 rounded-full bg-brand-red text-brand-white font-mono text-label-sm tabular-nums">0</span>
+          </button>
+          <button role="tab" id="tab-products" aria-selected="false" aria-controls="panel-products" onclick="switchAdminTab(&#39;products&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant_menu</span>
+            <span>Produits &amp; Ruptures de stock</span>
+          </button>
+          <button role="tab" id="tab-history" aria-selected="false" aria-controls="panel-history" onclick="switchAdminTab(&#39;history&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+            <span>Historique</span>
+          </button>
+        </div>
+
+        <!-- Panel 1: Active Orders -->
+        <section id="panel-orders" role="tabpanel" aria-labelledby="tab-orders" class="flex flex-col gap-gutter-md">
+          <div id="active-orders-list" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md">
+            <!-- Orders injected by JS -->
+          </div>
+        </section>
+
+        <!-- Panel 2: Products & Stock Management -->
+        <section id="panel-products" role="tabpanel" aria-labelledby="tab-products" hidden class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-title text-headline-md text-light-on-surface">Catalogue &amp; Disponibilité</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Désactiver un produit le rend immédiatement indisponible sur le site client.</p>
+            </div>
+            <button type="button" onclick="toggleAddProductForm()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-brand-red text-brand-white font-label text-label-lg hover:bg-light-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span>Ajouter un plat</span>
+            </button>
+          </div>
+
+          <!-- Inline Add/Edit Product Form -->
+          <form id="product-form" hidden class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <input type="hidden" id="edit-product-id">
+            <div>
+              <label for="prod-name" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Nom du plat</label>
+              <input id="prod-name" type="text" required placeholder="Ex: Pizza 4 Fromages" class="w-full rounded-md border-light-outline-variant text-body-md">
+            </div>
+            <div>
+              <label for="prod-cat" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Catégorie</label>
+              <select id="prod-cat" class="w-full rounded-md border-light-outline-variant text-body-md">
+                <option value="Pizzas">Pizzas</option>
+                <option value="Burgers">Burgers</option>
+                <option value="Poulet">Poulet</option>
+                <option value="Accompagnements">Accompagnements</option>
+                <option value="Boissons">Boissons</option>
+                <option value="Desserts">Desserts</option>
+                <option value="Menus et promotions">Menus et promotions</option>
+              </select>
+            </div>
+            <div>
+              <label for="prod-price" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Prix (DJF)</label>
+              <input id="prod-price" type="number" min="100" step="50" required placeholder="3200" class="w-full rounded-md border-light-outline-variant text-body-md font-mono">
+            </div>
+            <div>
+              <label for="prod-img" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Photographie</label>
+              <select id="prod-img" class="w-full rounded-md border-light-outline-variant text-body-md">
+                <option value="../../images/pizza_supreme.jpg">Pizza Suprême</option>
+                <option value="../../images/pizza_pepperoni.jpg">Pizza Pepperoni</option>
+                <option value="../../images/pizza_margherita.jpg">Pizza Margherita</option>
+                <option value="../../images/burger_hut.jpg">Burger Gourmet</option>
+                <option value="../../images/chicken_wings.jpg">Ailes de poulet</option>
+                <option value="../../images/garlic_bread.jpg">Garlic Bread</option>
+                <option value="../../images/cold_drink.jpg">Boisson fraîche</option>
+                <option value="../../images/chocolate_lava.jpg">Dessert chocolat</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2 lg:col-span-3">
+              <label for="prod-desc" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Description</label>
+              <input id="prod-desc" type="text" required placeholder="Ingrédients et détails..." class="w-full rounded-md border-light-outline-variant text-body-md">
+            </div>
+            <div class="flex items-end gap-gutter-sm">
+              <button type="submit" class="flex-1 py-2.5 rounded-full bg-brand-black text-brand-white font-label text-label-lg hover:bg-brand-red">Enregistrer</button>
+              <button type="button" onclick="document.getElementById(&#39;product-form&#39;).hidden = true" class="px-gutter-md py-2.5 rounded-full border border-light-outline-variant font-label text-label-lg">Annuler</button>
+            </div>
+          </form>
+
+          <!-- Products Table -->
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low text-label-sm font-label text-light-on-surface-variant">
+                  <th class="py-3 px-gutter-md">Produit</th>
+                  <th class="py-3 px-gutter-md">Catégorie</th>
+                  <th class="py-3 px-gutter-md">Prix (DJF)</th>
+                  <th class="py-3 px-gutter-md">Disponibilité</th>
+                  <th class="py-3 px-gutter-md text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="products-table-body" class="divide-y divide-light-outline-variant text-body-md">
+                <!-- Rows injected by JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Panel 3: Order History -->
+        <section id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden class="flex flex-col gap-gutter-md">
+          <div id="history-orders-list" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md">
+            <!-- History injected by JS -->
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const PRODUCTS_KEY = 'ph_haramous_products_v1';
+    const ORDERS_KEY = 'ph_haramous_orders_v1';
+
+    const DEFAULT_PRODUCTS = [
+      { id: 'p1', name: 'Pizza Suprême', category: 'Pizzas', price: 3500, available: true, bestseller: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrBi-rCAC-FrOH14AVRivbqidHOVsUfO1kDyeFSXOhA6TA8momFAiHvELh8FIXHdjIAXBagg4TpN1ewcR7vfh4X1qhx3i_NkF8myAsqj24oOhDh3nx4zXXXivxki9UX_hoq-i9HerHuM-mKkPN_GqGsErNdedzmu1KdaAhFEZoNgn1Nt-cDUOgjwyNIrIqyLs1pYcodjQ32LKyHcfX9dWnhSt5ZPriusTmSLcmBvZyg3CWQMDGFhsQ', description: 'Bœuf épicé, pepperoni, poivrons verts, oignons rouges, champignons et mozzarella fondante.' },
+      { id: 'p2', name: 'Pepperoni Lovers', category: 'Pizzas', price: 3200, available: true, bestseller: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrBfutpgOsOSVg72UL7CFMtheE-v8RTfQziHmxpsEhnkfF6exrVT0420W9rAfLOhZr5NKHMohsRj7aksyLHXA-UqcibzqMC8nkAJg_L5kIzKQqC_bP14Ww4ev2GYeQo5AAcscc8SlIc-Y6-0pwUZXn7mNENsk967-mpgN_y-8alDVcoPIJVgBNQfYWdiB-W_YIj5sA9AENRd5Ptg8tB5XygVd5dLJAyZc8ne4GAMEWp3ivevrBt0hnrgwA', description: 'Double portion de pepperoni croustillant sur notre pâte Pan dorée et sauce tomate signature.' },
+      { id: 'p3', name: 'Margherita Classique', category: 'Pizzas', price: 2600, available: true, bestseller: false, image: 'https://lh3.googleusercontent.com/aida/ALJJyrDq6aXxVxo3tdyoR6DdWaaGpj9TIXqDQmuOEl93v1KiHSU9AdxSNe9Ir-i8fO_yXnY1L45ANf_ZLFZVPYP4j8btnFJp3T3DSeii1q-ED1WM38BXbfaRv4hGlwkN8FIXvhLSMSqUiIGG7BCpWT2ixgAe5Veth_-RsiGdpWARuiTYLpt8zkOlgS3oJgKDA68IP0JvNC1YkDpZpLkAcohg3KxRutzZZARRGKAiSZQZ2CkkaqT7D5v1IukI9FI', description: 'Sauce tomate cuisinée aux herbes, mozzarella 100% pure et feuilles de basilic frais.' },
+      { id: 'p4', name: 'Hut Double Burger', category: 'Burgers', price: 2400, available: true, bestseller: false, image: 'https://lh3.googleusercontent.com/aida/ALJJyrCxwg8PBQhcRyJQDMLUaaJ_0fH_OzuJOGxtGVL4E7kv7n-KAl78omBgebhVB94TxNUPZfF98FxHMOWJhac4md_Rz2f1kpdMBDA2_OZJ7gT3K5yHdw3sidUuWO82rbwpjGV2YdnCn8sp65IEG7yLHtVZbZ2OgXgYSGzhSXewjPEsfuPGVsQ2IDFUyI-qNMGl9pD-rUqxRgCO29Tm_vhRJf3CUBoStRptS7EDq0EdLVmVlDquEg', description: 'Double steak haché grillé, cheddar fondant, laitue croquante, tomates et sauce maison.' },
+      { id: 'p5', name: 'Crispy Hot Wings (8 pcs)', category: 'Poulet', price: 2200, available: true, bestseller: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrCD-VqOjiNoMKeW0E068rwD1PICrhE3BWZpAa3ty0hI4zMFQ7F5cj2JsJqB77UNhbTzo-uzLqXXSlhVMH8I98wI9zmZGPontBvfrgX010SMBNLhNtvyi6UVbj3-HJLH4pXWcOrz3KLP33FppkNxURyW0vIHkK00dMUT4qhmMbXaJarz6AtyEMVrybMxK3GXU5HghC6iEngVoZDpzeSwZlfrCv-mmUhHCIC6FRSrgcHntVK6f-8AeQ', description: 'Ailes de poulet marinées et panées, servies chaudes avec sauce barbecue ou piquante.' },
+      { id: 'p6', name: 'Garlic Bread Suprême', category: 'Accompagnements', price: 1100, available: true, bestseller: false, image: 'https://lh3.googleusercontent.com/aida/ALJJyrAZIFfgKu7gUOX9cBwGUrOt_kxXsA3C0LCW_I3Qg1RNGcqfKI00oJnGyOvtOJVeiVVFBqxU0o2WtUFe67rnhzKoxdnr0pRysIOurDSCd8skOFbL2sOS7896ff446QrFuen_pAQeMelsJGiKytvWbFHtRxQ5mBSgVpVXAHQ-H0-Xf9W6OpNQEVS5yQy8WI7zCmzq0o5bNsBo7ohAiKTzLpve9UXr9ASIpxDNOgxyncb2f3jCQGhj', description: 'Bâtonnets de pain à l\'ail dorés au four, gratinés à la mozzarella et fines herbes.' },
+      { id: 'p7', name: 'Boisson Fraîche 33cl', category: 'Boissons', price: 500, available: true, bestseller: false, image: 'https://lh3.googleusercontent.com/aida/ALJJyrC_HKXaF5rCTG91CToCYP_rlKXKEuWGuJHTdaTNKjzGJF3xFTcUg4F8MpyvSodIbt_PgMFZ9P7ZcmZPzTCHLFiIeBeSEqV8S2g_edYw7R4If-w5A33ZOVbkreBXNKAp1qGq0XftEE8vo4PuMkfJxTNJmuwKlDG2TMBonG9Qo8pe7P_FdIVV9WvK7L9dzi950dHxAjr-FA86PrjsOZVjI2q3cQ3gCv3Ub8vNVCvdMaOTnnqL', description: 'Cola, citron ou orange servie très fraîche avec glaçons.' },
+      { id: 'p8', name: 'Moelleux au Chocolat', category: 'Desserts', price: 1400, available: true, bestseller: false, image: 'https://lh3.googleusercontent.com/aida/ALJJyrB446fez1kJGSwetxoonz8-Tx8HCX1AOO68zDPKtCZcWCwhn4mOV00f0x-75c2VY6FrlbGAKepgHvxVV42LW0RaVFp34iR6YhDe7AYcUdFmvT5ztGhjMaC1TFdkd2NL7XjStsZTN56WvbQo9ufJsVR-D0T-fFgkX2zd-z5FtFkc2uKGGQmGoR0MKUZS6a3xyeO0ARFoIdsBDm6RCjMvDFZz7RKXMTUfE4W4KzZ6jW1vwOSAZiLAk11Z', description: 'Gâteau tiède au cœur fondant de chocolat noir, saupoudré de sucre glace.' }
+    ];
+
+    const DEFAULT_ORDERS = [
+      {
+        id: 'PH-101',
+        createdAt: '12:42',
+        customer: 'Fadumo Ali',
+        phone: '+253 77 82 14 90',
+        address: 'Waafi Residence, Apt B4, Haramous',
+        mode: 'Livraison',
+        notes: 'Bien chaude svp, sans piment.',
+        payment: 'Espèces (Livraison / Comptoir)',
+        items: [{ name: 'Pizza Suprême', qty: 1, price: 3500 }, { name: 'Boisson Fraîche 33cl', qty: 2, price: 500 }],
+        total: 5000,
+        status: 'Nouvelle'
+      },
+      {
+        id: 'PH-100',
+        createdAt: '12:28',
+        customer: 'Moussa Robleh',
+        phone: '+253 77 45 61 20',
+        address: 'Retrait au comptoir',
+        mode: 'Retrait sur place',
+        notes: '',
+        payment: 'D-Money (Intégration prévue)',
+        items: [{ name: 'Pepperoni Lovers', qty: 2, price: 3200 }],
+        total: 6400,
+        status: 'En préparation'
+      },
+      {
+        id: 'PH-098',
+        createdAt: '11:50',
+        customer: 'Nadia Omar',
+        phone: '+253 77 11 22 33',
+        address: 'Haramous Lotissement 12',
+        mode: 'Livraison',
+        notes: '',
+        payment: 'Espèces (Livraison / Comptoir)',
+        items: [{ name: 'Hut Double Burger', qty: 2, price: 2400 }],
+        total: 5300,
+        status: 'Livrée'
+      }
+    ];
+
+    let products = [];
+    let orders = [];
+
+    function safeGet(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSet(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    }
+
+    function formatDJF(n) {
+      return Number(n).toLocaleString('fr-FR') + ' DJF';
+    }
+
+    function initData() {
+      const p = safeGet(PRODUCTS_KEY, null);
+      products = (p && p.length) ? p : DEFAULT_PRODUCTS;
+      safeSet(PRODUCTS_KEY, products);
+
+      const o = safeGet(ORDERS_KEY, null);
+      orders = (o && o.length) ? o : DEFAULT_ORDERS;
+      safeSet(ORDERS_KEY, orders);
+    }
+
+    function statusBadge(status) {
+      if (status === 'Nouvelle') return `<span class="px-2.5 py-1 rounded-full bg-brand-red text-brand-white font-label text-label-sm">Nouvelle</span>`;
+      if (status === 'En préparation') return `<span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">En préparation</span>`;
+      if (status === 'Prête') return `<span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Prête</span>`;
+      if (status === 'Livrée') return `<span class="px-2.5 py-1 rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-sm">Livrée</span>`;
+      return `<span class="px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">Refusée</span>`;
+    }
+
+    function renderOrderCard(order) {
+      const itemsHtml = order.items.map(i => `<li class="flex justify-between text-body-md"><span>${i.qty}x ${i.name}</span><span class="font-mono tabular-nums">${formatDJF(i.price * i.qty)}</span></li>`).join('');
+      let actionsHtml = '';
+      if (order.status === 'Nouvelle') {
+        actionsHtml = `
+          <button type="button" onclick="updateOrderStatus('${order.id}', 'En préparation')" class="flex-1 py-2 rounded-full bg-success text-on-success font-label text-label-lg hover:opacity-90">Accepter</button>
+          <button type="button" onclick="updateOrderStatus('${order.id}', 'Refusée')" class="px-gutter-md py-2 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-lg">Refuser</button>
+        `;
+      } else if (order.status === 'En préparation') {
+        actionsHtml = `<button type="button" onclick="updateOrderStatus('${order.id}', 'Prête')" class="w-full py-2 rounded-full bg-brand-black text-brand-white font-label text-label-lg hover:bg-brand-red">Marquer comme prête</button>`;
+      } else if (order.status === 'Prête') {
+        actionsHtml = `<button type="button" onclick="updateOrderStatus('${order.id}', 'Livrée')" class="w-full py-2 rounded-full bg-success text-on-success font-label text-label-lg">Confirmer la livraison / remise</button>`;
+      }
+
+      return `
+        <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-mono text-title-md text-light-on-surface">#${order.id}</span>
+                <span class="font-mono text-label-sm text-light-on-surface-variant">${order.createdAt}</span>
+              </div>
+              ${statusBadge(order.status)}
+            </div>
+            <div class="text-body-md text-light-on-surface">
+              <p class="font-semibold">${order.customer} · <span class="font-mono text-label-sm">${order.phone}</span></p>
+              <p class="text-light-on-surface-variant">${order.mode} — ${order.address}</p>
+              <p class="text-label-sm text-light-on-surface-variant mt-1">Paiement : ${order.payment}</p>
+            </div>
+            ${order.notes ? `<div class="p-2.5 rounded-md bg-light-surface-container-low text-body-md text-light-primary">Note : « ${order.notes} »</div>` : ''}
+            <ul class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-1">${itemsHtml}</ul>
+          </div>
+          <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between font-title text-title-md">
+              <span>Total</span>
+              <span class="font-mono text-light-primary tabular-nums">${formatDJF(order.total)}</span>
+            </div>
+            ${actionsHtml ? `<div class="flex items-center gap-gutter-sm">${actionsHtml}</div>` : ''}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderDashboard() {
+      const newCount = orders.filter(o => o.status === 'Nouvelle').length;
+      const activeCount = orders.filter(o => o.status === 'En préparation' || o.status === 'Prête').length;
+      const stockCount = products.filter(p => p.available).length;
+      const revenue = orders.filter(o => o.status !== 'Refusée').reduce((s, o) => s + o.total, 0);
+
+      document.getElementById('kpi-new').textContent = newCount;
+      document.getElementById('kpi-active').textContent = activeCount;
+      document.getElementById('kpi-stock').textContent = `${stockCount}/${products.length}`;
+      document.getElementById('kpi-revenue').textContent = formatDJF(revenue);
+      document.getElementById('badge-pending-count').textContent = newCount + activeCount;
+      document.getElementById('new-order-alert').hidden = newCount === 0;
+
+      const activeOrders = orders.filter(o => ['Nouvelle', 'En préparation', 'Prête'].includes(o.status));
+      const historyOrders = orders.filter(o => ['Livrée', 'Refusée'].includes(o.status));
+
+      document.getElementById('active-orders-list').innerHTML = activeOrders.length
+        ? activeOrders.map(renderOrderCard).join('')
+        : `<div class="col-span-full py-12 text-center text-light-on-surface-variant">Aucune commande active pour le moment.</div>`;
+
+      document.getElementById('history-orders-list').innerHTML = historyOrders.length
+        ? historyOrders.map(renderOrderCard).join('')
+        : `<div class="col-span-full py-12 text-center text-light-on-surface-variant">Aucun historique disponible.</div>`;
+
+      document.getElementById('products-table-body').innerHTML = products.map(p => `
+        <tr class="hover:bg-light-surface-container-low">
+          <td class="py-3 px-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <img src="${p.image}" alt="${p.name}" class="w-12 h-10 rounded-sm object-cover shrink-0">
+              <div>
+                <p class="font-title text-title-md text-light-on-surface">${p.name}</p>
+                <p class="font-body text-label-sm text-light-on-surface-variant max-w-xs truncate">${p.description}</p>
+              </div>
+            </div>
+          </td>
+          <td class="py-3 px-gutter-md text-light-on-surface-variant">${p.category}</td>
+          <td class="py-3 px-gutter-md font-mono tabular-nums">${formatDJF(p.price)}</td>
+          <td class="py-3 px-gutter-md">
+            <button
+              type="button"
+              onclick="toggleStock('${p.id}')"
+              class="px-3 py-1 rounded-full font-label text-label-sm transition-colors duration-state-change ${
+                p.available ? 'bg-success-container text-on-success-container' : 'bg-light-error-container text-light-on-error-container'
+              }"
+            >
+              ${p.available ? 'Disponible' : 'Rupture de stock'}
+            </button>
+          </td>
+          <td class="py-3 px-gutter-md text-right">
+            <div class="inline-flex items-center gap-gutter-xs">
+              <button type="button" onclick="editProduct('${p.id}')" aria-label="Modifier" class="p-2 rounded-full hover:bg-light-surface-container-high text-light-on-surface">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+              </button>
+              <button type="button" onclick="deleteProduct('${p.id}')" aria-label="Supprimer" class="p-2 rounded-full hover:bg-light-error-container text-light-error">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function updateOrderStatus(id, nextStatus) {
+      const order = orders.find(o => o.id === id);
+      if (!order) return;
+      order.status = nextStatus;
+      safeSet(ORDERS_KEY, orders);
+      renderDashboard();
+    }
+
+    function toggleStock(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      p.available = !p.available;
+      safeSet(PRODUCTS_KEY, products);
+      renderDashboard();
+    }
+
+    function deleteProduct(id) {
+      products = products.filter(p => p.id !== id);
+      safeSet(PRODUCTS_KEY, products);
+      renderDashboard();
+    }
+
+    function toggleAddProductForm() {
+      const form = document.getElementById('product-form');
+      form.reset();
+      document.getElementById('edit-product-id').value = '';
+      form.hidden = !form.hidden;
+    }
+
+    function editProduct(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('edit-product-id').value = p.id;
+      document.getElementById('prod-name').value = p.name;
+      document.getElementById('prod-cat').value = p.category;
+      document.getElementById('prod-price').value = p.price;
+      document.getElementById('prod-img').value = p.image;
+      document.getElementById('prod-desc').value = p.description;
+      document.getElementById('product-form').hidden = false;
+    }
+
+    function simulateNewOrder() {
+      const id = 'PH-' + Math.floor(110 + Math.random() * 880);
+      orders.unshift({
+        id,
+        createdAt: new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }),
+        customer: 'Ismaël Abdi',
+        phone: '+253 77 91 04 12',
+        address: 'Près de Waafi Residence, Haramous',
+        mode: 'Livraison',
+        notes: 'Livraison rapide svp',
+        payment: 'Waffi (Intégration prévue)',
+        items: [{ name: 'Pizza Suprême', qty: 1, price: 3500 }, { name: 'Crispy Hot Wings (8 pcs)', qty: 1, price: 2200 }],
+        total: 6200,
+        status: 'Nouvelle'
+      });
+      safeSet(ORDERS_KEY, orders);
+      switchAdminTab('orders');
+      renderDashboard();
+    }
+
+    function switchAdminTab(tab) {
+      const panels = ['orders', 'products', 'history'];
+      panels.forEach(p => {
+        const panelEl = document.getElementById('panel-' + p);
+        const tabEl = document.getElementById('tab-' + p);
+        const active = p === tab;
+        panelEl.hidden = !active;
+        tabEl.setAttribute('aria-selected', active);
+        tabEl.className = active
+          ? 'inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-md bg-brand-black text-brand-white font-label text-label-lg'
+          : 'inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low';
+      });
+    }
+
+    document.getElementById('product-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('edit-product-id').value;
+      const payload = {
+        id: editId || ('p-' + Date.now()),
+        name: document.getElementById('prod-name').value.trim(),
+        category: document.getElementById('prod-cat').value,
+        price: Number(document.getElementById('prod-price').value),
+        image: document.getElementById('prod-img').value,
+        description: document.getElementById('prod-desc').value.trim(),
+        available: true,
+        bestseller: false
+      };
+      if (editId) {
+        const idx = products.findIndex(p => p.id === editId);
+        if (idx !== -1) {
+          payload.available = products[idx].available;
+          payload.bestseller = products[idx].bestseller;
+          products[idx] = payload;
+        }
+      } else {
+        products.unshift(payload);
+      }
+      safeSet(PRODUCTS_KEY, products);
+      document.getElementById('product-form').hidden = true;
+      renderDashboard();
+    });
+
+    document.getElementById('staff-login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('login-gate').hidden = true;
+      document.getElementById('admin-app').hidden = false;
+      initData();
+      renderDashboard();
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      document.getElementById('admin-app').hidden = true;
+      document.getElementById('login-gate').hidden = false;
+    });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === ORDERS_KEY || e.key === PRODUCTS_KEY) {
+        initData();
+        renderDashboard();
+      }
+    });
+
+    initData();
+    renderDashboard();
+  </script>
+
+
+</body></html>
